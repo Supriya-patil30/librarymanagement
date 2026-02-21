@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Library Management System</title>
+  <style>
+    body { font-family: Arial; background:#f4f4f4; text-align:center; }
+    h1 { color:#2c3e50; }
+    h2 { color:#2980b9; }
+    .box { background:white; padding:20px; margin:20px auto; width:300px; border-radius:10px; box-shadow:0 0 10px #ccc; }
+    input { padding:8px; margin:5px; width:90%; }
+    button { padding:8px 15px; background:#27ae60; color:white; border:none; border-radius:5px; }
+  </style>
+</head>
+<body>
+
+<h1>📚 Library Management System</h1>
+
+<div class="box">
+<h2>Add Member</h2>
+<input type="text" id="mname" placeholder="Name"><br>
+<input type="text" id="memail" placeholder="Email"><br>
+<input type="text" id="mphone" placeholder="Phone"><br>
+<button onclick="addMember()">Add Member</button>
+</div>
+
+<div class="box">
+<h2>Add Book</h2>
+<input type="text" id="title" placeholder="Title"><br>
+<input type="text" id="author" placeholder="Author"><br>
+<input type="number" id="copies" placeholder="Copies"><br>
+<button onclick="addBook()">Add Book</button>
+</div>
+
+<script>
+function addMember() {
+  fetch("/addMember", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      name: mname.value,
+      email: memail.value,
+      phone: mphone.value
+    })
+  }).then(res=>res.text()).then(data=>alert(data));
+}
+
+function addBook() {
+  fetch("/addBook", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      title: title.value,
+      author: author.value,
+      copies: copies.value
+    })
+  }).then(res=>res.text()).then(data=>alert(data));
+}
+</script>
+
+</body>
+</html>
